@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone Gym</title>
+  <style>
+/* ===== Basic reset ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #222; line-height: 1.6; }
+
+/* ===== Header and navigation ===== */
+header { background: #111; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.logo { font-size: 24px; font-weight: bold; color: #ff5722; }
+nav a { color: #fff; text-decoration: none; margin-left: 18px; padding: 5px 0; }
+nav a:hover, nav a.active { color: #ff5722; border-bottom: 2px solid #ff5722; }
+
+/* ===== Common sections ===== */
+main { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+h1, h2 { margin-bottom: 15px; }
+h2 { margin-top: 30px; }
+.hero { background: linear-gradient(135deg, #111, #5a1e0a); color: #fff; text-align: center; padding: 60px 20px; border-radius: 10px; }
+.hero img { width: 180px; max-width: 60%; }
+.btn { display: inline-block; background: #ff5722; color: #fff; padding: 10px 24px; border: none; border-radius: 5px; text-decoration: none; font-size: 16px; cursor: pointer; margin-top: 12px; }
+.btn:hover { background: #d84315; }
+
+/* ===== Cards ===== */
+.cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.card { flex: 1 1 250px; background: #fff; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.card:hover { transform: translateY(-6px); }
+.card ul { list-style: none; margin: 10px 0; }
+.price { font-size: 28px; color: #ff5722; font-weight: bold; }
+.popular { border: 3px solid #ff5722; }
+.avatar { width: 90px; height: 90px; border-radius: 50%; background: #111; color: #ff5722; font-size: 30px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+
+/* ===== Table ===== */
+.table-box { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+th { background: #111; color: #fff; }
+tr:nth-child(even) { background: #fbe9e7; }
+
+/* ===== Forms ===== */
+form { background: #fff; padding: 25px; border-radius: 10px; max-width: 600px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 15px; margin-bottom: 15px; }
+legend { font-weight: bold; padding: 0 6px; }
+label { display: block; margin-top: 10px; }
+label.inline { display: inline-block; margin-right: 15px; }
+input:not([type=radio]):not([type=checkbox]), select, textarea { width: 100%; padding: 9px; border: 1px solid #bbb; border-radius: 5px; font: inherit; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #ff5722; }
+
+/* ===== FAQ ===== */
+details { background: #fff; padding: 12px 15px; margin-bottom: 10px; border-radius: 6px; }
+summary { cursor: pointer; font-weight: bold; }
+
+footer { background: #111; color: #ccc; text-align: center; padding: 15px; margin-top: 30px; }
+
+/* ===== Mobile view ===== */
+@media (max-width: 600px) {
+  header { flex-direction: column; }
+  nav { text-align: center; }
+  nav a { margin: 0 7px; display: inline-block; }
+}
+
+/* ===== Extra features ===== */
+:root { --accent: #ff5722; --panel: #fff; }
+html { scroll-behavior: smooth; }
+header { position: sticky; top: 0; z-index: 5; }
+.theme { font-size: 14px; cursor: pointer; }
+
+/* Dark mode without JavaScript */
+body:has(#dark:checked) { --panel: #222; background: #121212; color: #eee; }
+body:has(#dark:checked) :is(.card, form, details, table, aside) { background: var(--panel); color: #eee; }
+body:has(#dark:checked) tr:nth-child(even) { background: #333; }
+
+/* Moving offer banner */
+.ticker { overflow: hidden; background: var(--accent); color: #fff; white-space: nowrap; }
+.ticker p { display: inline-block; padding-left: 100%; animation: move 15s linear infinite; }
+.ticker:hover p { animation-play-state: paused; }
+@keyframes move { to { transform: translateX(-100%); } }
+
+.hero img { animation: lift 2s ease-in-out infinite alternate; }
+@keyframes lift { to { transform: translateY(-12px) rotate(4deg); } }
+
+/* Grid, lists and sidebar */
+.split { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
+aside { background: var(--panel); padding: 20px; border-radius: 10px; align-self: start; margin-top: 30px; }
+meter, progress { width: 100%; }
+ol, article ul { padding-left: 20px; }
+blockquote { border-left: 5px solid var(--accent); padding-left: 15px; margin-top: 15px; font-style: italic; }
+h2::after { content: ""; display: block; width: 60px; height: 4px; background: var(--accent); }
+
+/* Tooltip */
+.tip { position: relative; border-bottom: 1px dashed; cursor: help; }
+.tip:hover::after { content: attr(data-tip); position: absolute; left: 0; bottom: 130%; background: #000; color: #fff; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+
+/* Image slider */
+.slider { max-width: 600px; margin: 0 auto; text-align: center; }
+.slider > input { position: absolute; opacity: 0; }
+.slides img { display: none; width: 100%; border-radius: 10px; }
+#s1:checked ~ .slides img:nth-child(1), #s2:checked ~ .slides img:nth-child(2), #s3:checked ~ .slides img:nth-child(3) { display: block; }
+.dots label { display: inline-block; margin: 8px 4px; padding: 5px 14px; border: 2px solid var(--accent); border-radius: 20px; cursor: pointer; }
+#s1:checked ~ .dots label:nth-child(1), #s2:checked ~ .dots label:nth-child(2), #s3:checked ~ .dots label:nth-child(3) { background: var(--accent); color: #fff; }
+
+/* Gallery and popup */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+figure { text-align: center; }
+figure a { display: block; overflow: hidden; border-radius: 10px; }
+figure img { width: 100%; display: block; transition: transform 0.4s, filter 0.4s; filter: grayscale(60%); }
+figure img:hover { transform: scale(1.12); filter: none; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10; align-items: center; justify-content: center; }
+.modal:target { display: flex; }
+.modal > div { background: #fff; color: #222; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px; text-align: center; }
+.modal img { width: 100%; }
+.modal ul { list-style-position: inside; }
+input:user-invalid { border: 2px solid #c62828 !important; }
+input:user-valid { border-color: #2e7d32; }
+
+@media (max-width: 600px) {
+  .split { grid-template-columns: 1fr; }
+  header { position: static; }
+}
+form input[type="color"][id] { height: 45px; padding: 4px; }
+
+/* ===== Single page settings ===== */
+section { scroll-margin-top: 90px; padding-bottom: 20px; }
+nav a:focus { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">FitZone Gym</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#plans">Plans</a>
+      <a href="#classes">Classes</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#join">Join Now</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <label class="theme"><input type="checkbox" id="dark"> Dark mode</label>
+  </header>
+
+  <div class="ticker"><p>New Year Offer: join the yearly plan and get a free gym bag!</p></div>
+
+  <main>
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home">
+    <section class="hero">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' fill='%23ff5722'><rect x='40' y='43' width='120' height='14'/><rect x='30' y='15' width='22' height='70' rx='6'/><rect x='148' y='15' width='22' height='70' rx='6'/><rect x='10' y='28' width='16' height='44' rx='5'/><rect x='174' y='28' width='16' height='44' rx='5'/></svg>" alt="Dumbbell">
+      <h1>Build Your Strength</h1>
+      <p>Modern equipment, certified trainers and flexible membership plans.</p>
+      <a href="#join" class="btn">Become a Member</a>
+    </section>
+
+    <h2>Why Choose Us?</h2>
+    <div class="cards">
+      <div class="card"><h3>Modern Equipment</h3><p>Cardio and strength machines for all levels.</p></div>
+      <div class="card"><h3>Expert Trainers</h3><p>Guidance from certified fitness coaches.</p></div>
+      <div class="card"><h3>Open Early to Late</h3><p>5:00 AM to 10:00 PM, Monday to Saturday.</p></div>
+    </div>
+
+    <div class="split">
+      <article>
+        <h2>How to Join</h2>
+        <ol><li>Pick a <mark>plan</mark></li><li>Fill the <strong>registration form</strong></li><li>Pay at the front desk</li></ol>
+        <h2>Gym Words</h2>
+        <dl><dt><b>Cardio</b></dt><dd>Exercise that raises your heart rate.</dd><dt><b>Reps</b></dt><dd>Number of times you repeat a movement.</dd></dl>
+        <blockquote>Small steps every day add up.</blockquote>
+      </article>
+      <aside>
+        <h3>Today in the Gym</h3>
+        <label>Seats filled <meter min="0" max="100" low="40" high="80" value="65">65%</meter></label>
+        <label>New Year goal <progress max="100" value="30">30%</progress></label>
+        <p><span class="tip" data-tip="5 AM to 10 PM">Hover for timings</span></p>
+      </aside>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <details><summary>Is there a free trial?</summary><p>Yes, new visitors get a one day free trial.</p></details>
+    <details><summary>Do I need any experience?</summary><p>No. Our trainers help beginners get started.</p></details>
+    <details><summary>What should I bring?</summary><p>Sports shoes, a towel and a water bottle.</p></details>
+    </section>
+
+    <!-- ===== PLANS SECTION ===== -->
+    <section id="plans">
+    <h2>Membership Plans</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Monthly</h3>
+        <p class="price">&#8377;1,000</p>
+        <ul><li>Gym access</li><li>Locker facility</li><li>1 month validity</li></ul>
+        <a href="#join" class="btn">Choose Plan</a>
+      </div>
+      <div class="card popular">
+        <h3>Quarterly (Most Popular)</h3>
+        <p class="price">&#8377;2,700</p>
+        <ul><li>Gym access</li><li>Group classes</li><li>3 months validity</li></ul>
+        <a href="#join" class="btn">Choose Plan</a>
+      </div>
+      <div class="card">
+        <h3>Yearly</h3>
+        <p class="price">&#8377;9,000</p>
+        <ul><li>Gym access</li><li>Group classes</li><li>Personal trainer guidance</li><li>12 months validity</li></ul>
+        <a href="#join" class="btn">Choose Plan</a>
+      </div>
+    </div>
+    </section>
+
+    <!-- ===== CLASSES SECTION ===== -->
+    <section id="classes">
+    <h2>Weekly Class Timetable</h2>
+    <div class="table-box">
+      <table>
+        <caption>Batches for all members</caption>
+        <thead>
+        <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>6:00 - 7:00 AM</td><td>Yoga</td><td>Cardio</td><td>Yoga</td><td>Cardio</td><td>Yoga</td><td>Zumba</td></tr>
+        <tr><td>8:00 - 9:00 AM</td><td>Strength</td><td>CrossFit</td><td>Strength</td><td>CrossFit</td><td>Strength</td><td>Yoga</td></tr>
+        <tr><td>6:00 - 7:00 PM</td><td>Zumba</td><td>Strength</td><td>Zumba</td><td>Strength</td><td>Zumba</td><td>CrossFit</td></tr>
+        <tr><td>12:00 - 4:00 PM</td><td colspan="6">Open gym (no classes)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Sunday is a holiday.</p>
+    </section>
+
+    <!-- ===== TRAINERS SECTION ===== -->
+    <section id="trainers">
+    <h2>Our Trainers</h2>
+    <div class="cards">
+      <div class="card"><div class="avatar">RS</div><h3>Rahul Sharma</h3><p>Strength Coach<br>6 years experience</p></div>
+      <div class="card"><div class="avatar">PV</div><h3>Priya Verma</h3><p>Yoga and Zumba<br>5 years experience</p></div>
+      <div class="card"><div class="avatar">AK</div><h3>Aman Khan</h3><p>CrossFit and Cardio<br>4 years experience</p></div>
+    </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery">
+    <h2>Gym Gallery</h2>
+    <div class="slider">
+      <input type="radio" name="slide" id="s1" checked>
+      <input type="radio" name="slide" id="s2">
+      <input type="radio" name="slide" id="s3">
+      <div class="slides">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231565c0'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Cardio Zone</text></svg>" alt="Cardio zone">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%236a1b9a'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Weight Area</text></svg>" alt="Weight area">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%232e7d32'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Yoga Studio</text></svg>" alt="Yoga studio">
+      </div>
+      <div class="dots"><label for="s1">Cardio</label><label for="s2">Weights</label><label for="s3">Yoga</label></div>
+    </div>
+
+    <h2>Hover to Zoom, Click to Enlarge</h2>
+    <div class="gallery">
+      <figure><a href="#pop-cardio"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231565c0'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Cardio Zone</text></svg>" alt="Cardio Zone"></a><figcaption>Cardio Zone</figcaption></figure>
+      <figure><a href="#pop-weights"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%236a1b9a'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Weight Area</text></svg>" alt="Weight Area"></a><figcaption>Weight Area</figcaption></figure>
+      <figure><a href="#pop-yoga"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%232e7d32'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Yoga Studio</text></svg>" alt="Yoga Studio"></a><figcaption>Yoga Studio</figcaption></figure>
+    </div>
+    <div class="modal" id="pop-cardio"><div><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231565c0'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Cardio Zone</text></svg>" alt="Cardio Zone"><a href="#!" class="btn">Close</a></div></div>
+    <div class="modal" id="pop-weights"><div><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%236a1b9a'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Weight Area</text></svg>" alt="Weight Area"><a href="#!" class="btn">Close</a></div></div>
+    <div class="modal" id="pop-yoga"><div><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%232e7d32'/><circle cx='200' cy='100' r='55' fill='%23fff' opacity='0.25'/><rect x='130' y='93' width='140' height='14' fill='%23fff'/><rect x='115' y='65' width='22' height='70' rx='6' fill='%23fff'/><rect x='263' y='65' width='22' height='70' rx='6' fill='%23fff'/><text x='200' y='210' font-family='Arial' font-size='28' fill='%23fff' text-anchor='middle'>Yoga Studio</text></svg>" alt="Yoga Studio"><a href="#!" class="btn">Close</a></div></div>
+    </section>
+
+    <!-- ===== JOIN NOW SECTION ===== -->
+    <section id="join">
+    <h2>Membership Registration</h2>
+    <form action="#success" method="get">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Mobile Number (10 digits)</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Enter exactly 10 digits" required>
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="16" max="70" required>
+
+        <label for="pass">Create Password (min 6 characters)</label>
+        <input type="password" id="pass" minlength="6" required>
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" list="cities">
+        <datalist id="cities"><option value="Ghaziabad"><option value="Noida"><option value="Delhi"><option value="Kanpur"></datalist>
+
+        <label for="photo">Upload Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+
+        <p>Gender</p>
+        <label class="inline"><input type="radio" name="gender" value="female" required> Female</label>
+        <label class="inline"><input type="radio" name="gender" value="male"> Male</label>
+        <label class="inline"><input type="radio" name="gender" value="other"> Other</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Membership Details</legend>
+        <label for="plan">Select Plan</label>
+        <select id="plan" name="plan" required>
+          <option value="">-- Choose --</option>
+          <option value="monthly">Monthly - Rs. 1,000</option>
+          <option value="quarterly">Quarterly - Rs. 2,700</option>
+          <option value="yearly">Yearly - Rs. 9,000</option>
+        </select>
+
+        <label for="date">Start Date</label>
+        <input type="date" id="date" name="date" min="2027-01-01" required>
+
+        <label for="trainer">Preferred Trainer</label>
+        <select id="trainer" name="trainer">
+          <optgroup label="Strength and Cardio"><option>Rahul Sharma</option><option>Aman Khan</option></optgroup>
+          <optgroup label="Yoga and Zumba"><option>Priya Verma</option></optgroup>
+        </select>
+
+        <label for="time">Preferred Time</label>
+        <input type="time" id="time" name="time" min="05:00" max="22:00">
+
+        <label for="days">Days per week (1 to 6)</label>
+        <input type="range" id="days" name="days" min="1" max="6" value="3">
+
+        <label for="colour">Locker Tag Colour</label>
+        <input type="color" id="colour" name="colour" value="#ff5722">
+
+        <p>Goals</p>
+        <label class="inline"><input type="checkbox" name="goal" value="strength"> Strength</label>
+        <label class="inline"><input type="checkbox" name="goal" value="fitness"> General fitness</label>
+
+        <label for="health">Anything your trainer should know?</label>
+        <textarea id="health" name="note" rows="3" placeholder="Optional"></textarea>
+
+        <input type="hidden" name="source" value="website">
+        <label><input type="checkbox" name="terms" required> I agree to the <a href="#rules">gym rules</a></label>
+      </fieldset>
+
+      <button type="submit" class="btn">Register</button>
+      <button type="reset" class="btn">Clear</button>
+    </form>
+    <div class="modal" id="rules"><div><h3>Gym Rules</h3><ul><li>Carry a towel.</li><li>Put weights back.</li><li>Wear sports shoes.</li></ul><a href="#!" class="btn">Close</a></div></div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Address: 12 Fitness Road, Ghaziabad</p>
+    <p>Email: <a href="mailto:info@fitzone.example">info@fitzone.example</a></p>
+    <p>Timings: 5:00 AM to 10:00 PM (Mon - Sat)</p>
+
+    <h2>Send a Message</h2>
+    <form action="#thankyou" method="get">
+      <label for="cname">Name</label>
+      <input type="text" id="cname" name="name" required>
+      <label for="cemail">Email</label>
+      <input type="email" id="cemail" name="email" required>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" rows="4" required></textarea>
+      <button type="submit" class="btn">Send</button>
+    </form>
+    </section>
+
+    <div class="modal" id="success"><div><h3>Registration Successful!</h3><p>Please pay the fee at the front desk to activate your membership.</p><a href="#home" class="btn">Back to Home</a></div></div>
+
+    <div class="modal" id="thankyou"><div><h3>Thank You!</h3><p>Your message form was submitted.</p><a href="#home" class="btn">Back to Home</a></div></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2027 FitZone Gym | Project by Vaishnavi Pandey</p>
+  </footer>
+</body>
+</html>
